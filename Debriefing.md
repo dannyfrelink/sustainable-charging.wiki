@@ -1,12 +1,17 @@
 ## Contactgegevens
 
-Green Caravan
-Victor Zumpolle ~ victor@voorhoede.nl
-Tom Visser ~ tom.visser@gcrvn.com
+* Green Caravan
+* Victor Zumpolle ~ victor@voorhoede.nl
+* Tom Visser ~ tom.visser@gcrvn.com
 
 ## Achtergrondinformatie
 
+### De Voorhoede
 De Voorhoede is een digital agency die websites en apps bouwt voor blije bezoekers. Ze maken web apps, websites, prototypes, tools, integraties. Ze onderzoeken en adviseren, helpen en sturen. Ze bouwen, testen, evalueren, trainen, coachen, leiden. Ze zaaien kennis, expertise, enthousiasme. En oogsten. Bewondering, vooral.
+
+### De Green Caravan
+
+Het is de missie van Green Caravan om alle elektrische voertuigen CO2 neutraal te laten rijden en fossiel-vrij laden de norm te maken. Dit doen zij door het aanbieden van smart-charging diensten en fossielvrije laadoplossingen.
 
 ## Opdrachtomschrijving
 
