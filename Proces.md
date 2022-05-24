@@ -57,3 +57,8 @@ Locatievoorzieningen aanzetten
         - Wellicht een melding in het scherm geven als het op dit moment ongunstig is
         - Vanaf een uur vooruit t/m 24 uur verder kijken wat de beste tijdstippen zijn
 ```
+
+## Bronnen:
+
+Locatievoorzieningen aanzetten:
+* https://www.codeunderscored.com/how-to-get-a-user-location-using-html-and-javascript/#:~:text=To%20get%20the%20user's%20current%20location%2C%20we%20need%20to%20use,get%20the%20location%20using%20Javascript.
