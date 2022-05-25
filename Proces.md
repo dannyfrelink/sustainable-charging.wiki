@@ -56,6 +56,73 @@ Locatievoorzieningen aanzetten
     - Ook een optie geven om te kijken wat de gunstigste tijden zijn om je auto op te laden
         - Wellicht een melding in het scherm geven als het op dit moment ongunstig is
         - Vanaf een uur vooruit t/m 24 uur verder kijken wat de beste tijdstippen zijn
+    - Timer toevoegen die om de zoveel minuten automatisch de pagina refresht en de nieuwe dichtstbijzijnde laadpalen laat zien.
+        - Pop up of de gebruiker daadwerkelijk wilt refreshen of niet
+        - Ook mogelijkheid geven om handmatig te refreshen
+
+```
+
+Voor mijn prototype wil ik een lijst gaan maken waarop alle laadpalen die bij jou in de buurt zijn, te zien zijn. Hiervoor moet ik data gaan ophalen, waarmee laadpalen worden opgehaald, gebaseerd op hun coördinaten. Hierdoor kan ik met de locatievoorzieningen die ik wil aanzetten, ervoor zorgen dat de laadpalen bij jou in de buurt worden opgezocht. Ik doe dit door de coördinaten licht af te laten wijken van de coördinaten van jouw positie. Hieronder is te zien hoe ik met locatievoorzieningen de latitude en de longitude van de gebruiker weet te krijgen. Daaronder is te zien hoe ik op basis van deze latitude en longitude de data ophaal die op dit moment relevant is.
+
+### Locatievoorzieningen:
+```js
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+    } else {
+        div.innerHTML = 'The Browser Does not Support Geolocation';
+    }
+}
+
+function showPosition(position) {
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+    socket.emit('location', { latitude, longitude })
+    div.innerHTML = 'Latitude: ' + latitude + '<br>Longitude: ' + longitude;
+}
+
+function showError(error) {
+    if (error.PERMISSION_DENIED) {
+        div.innerHTML = 'The User have denied the request for Geolocation.';
+    }
+}
+getLocation();
+```
+
+### Data ophalen
+```js
+async function getClosestChargingStation(coordinations) {
+    const latitude = coordinations.latitude;
+    const longitude = coordinations.longitude;
+
+    const url = `https://ui-map.shellrecharge.com/api/map/v2/markers/${longitude - 0.03}/${longitude + 0.03}/${latitude - 0.03}/${latitude + 0.03}/15`;
+    let dataSet = null;
+
+    await fetch(url)
+        .then(res => res.json())
+        .then(data => dataSet = data)
+        .catch(err => console.log(err))
+
+    const availableStations = dataSet.filter(data => {
+        return data.status == 'Available'
+    });
+
+    io.emit('fill-in-data', availableStations)
+}
+```
+
+Ook maak ik alvast een klein beginnetje aan het weergeven van de opgehaalde data. Ik doe dit door met sockets de data vanaf de server te versturen naar de client. Vervolgens maak ik voor nu in de client simpel telkens een list item aan die ik dan vervolgens aan een `ul` weer toevoeg. Voor nu gebruik ik even te naam van de operator voor het testen en dit werkt. Ook voeg ik alvast wat styling toe. Aangezien wij het concept maken voor Green Caravan, dacht ik eraan om hen als style guide te gebruiken. Voor nu maak ik dus gebruik van hun kleuren en font.
+
+### Data op browser tonen
+```js
+socket.on('fill-in-data', data => {
+    data.forEach(d => {
+        let chargingStation = document.createElement('li');
+        chargingStation.innerHTML = d.operatorName;
+        chargingStationsUl.appendChild(chargingStation);
+        // console.log(d)
+    })
+})
 ```
 
 ## Bronnen:
