@@ -120,7 +120,6 @@ socket.on('fill-in-data', data => {
         let chargingStation = document.createElement('li');
         chargingStation.innerHTML = d.operatorName;
         chargingStationsUl.appendChild(chargingStation);
-        // console.log(d)
     })
 })
 ```
