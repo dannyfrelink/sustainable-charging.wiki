@@ -126,5 +126,8 @@ socket.on('fill-in-data', data => {
 
 ## Bronnen:
 
-Locatievoorzieningen aanzetten:
+### Locatievoorzieningen aanzetten:
 * https://www.codeunderscored.com/how-to-get-a-user-location-using-html-and-javascript/#:~:text=To%20get%20the%20user's%20current%20location%2C%20we%20need%20to%20use,get%20the%20location%20using%20Javascript.
+
+### Afstand naar laadpalen berekenen:
+* https://www.geeksforgeeks.org/program-distance-two-points-earth/#:~:text=For%20this%20divide%20the%20values,is%20the%20radius%20of%20Earth.
