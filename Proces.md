@@ -124,6 +124,10 @@ socket.on('fill-in-data', data => {
 })
 ```
 
+## Week 2:
+
+Deze week hebben wij twee meetings ingepland met de opdrachtgever. De eerste vind plaats op de maandag en de tweede op de vrijdag. Dit heeft te maken met het Hemelvaart weekend van vorige week. De maandag begint dus met wat kleine aanpassingen en voorbereidingen op de meeting. Vervolgens gaan wij in de loop van de dag op weg naar de opdrachtgever voor de meeting.
+
 ## Bronnen:
 
 ### Locatievoorzieningen aanzetten:
