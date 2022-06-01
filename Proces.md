@@ -162,10 +162,37 @@ async function getData() {
 }
 ```
 
+Mijn dag vervolgde ik met het berekenen van een afstand tussen twee punten. Dit moet gedaan worden met invoer van 2 latitude en 2 longitude waardes. Ik moet zeggen dat ik zelfstandig geen idee heb over hoe ik dit zou moeten doen. Ik besluit daarom het één en ander te gaan googelen. Veel van de resultaten leggen uit hoe de wiskundige berekening werkt, maar dit klinkt allemaal erg lastig voor mij. Vandaar dat ik mijn zoektocht vervolg naar een eventuele API. Echter blijkt dat je voor deze API's allemaal geld moet betalen en daar heb ik geen behoefte aan. Uiteindelijk vind ik eindelijk een bron die de afstand berekent tussen twee coördinaten. (GeeksforGeeks, 2021) Hieronder is te zien hoe deze berekening tot stand komt.
+
+```js
+const distance = (lat1, lat2, lon1, lon2) => {
+    // The math module contains a function named to Radians which converts from degrees to radians.
+    lon1 = lon1 * Math.PI / 180;
+    lon2 = lon2 * Math.PI / 180;
+    lat1 = lat1 * Math.PI / 180;
+    lat2 = lat2 * Math.PI / 180;
+
+    // Haversine formula
+    let dlon = lon2 - lon1;
+    let dlat = lat2 - lat1;
+    let a = Math.pow(Math.sin(dlat / 2), 2)
+        + Math.cos(lat1) * Math.cos(lat2)
+        * Math.pow(Math.sin(dlon / 2), 2);
+
+    let c = 2 * Math.asin(Math.sqrt(a));
+
+    // Radius of earth in meters. Use 3956 for miles
+    let r = 6371000;
+
+    // calculate the result
+    return (Math.round(c * r));
+}
+```
+
 ## Bronnen:
 
 ### Locatievoorzieningen aanzetten:
 * https://www.codeunderscored.com/how-to-get-a-user-location-using-html-and-javascript/#:~:text=To%20get%20the%20user's%20current%20location%2C%20we%20need%20to%20use,get%20the%20location%20using%20Javascript.
 
 ### Afstand naar laadpalen berekenen:
-* https://www.geeksforgeeks.org/program-distance-two-points-earth/#:~:text=For%20this%20divide%20the%20values,is%20the%20radius%20of%20Earth.
+* GeeksforGeeks. (2021, 9 april). Program for distance between two points on earth. Geraadpleegd op 31 mei 2022, van https://www.geeksforgeeks.org/program-distance-two-points-earth/#:%7E:text=For%20this%20divide%20the%20values,is%20the%20radius%20of%20Earth.
