@@ -126,7 +126,41 @@ socket.on('fill-in-data', data => {
 
 ## Week 2:
 
-Deze week hebben wij twee meetings ingepland met de opdrachtgever. De eerste vind plaats op de maandag en de tweede op de vrijdag. Dit heeft te maken met het Hemelvaart weekend van vorige week. De maandag begint dus met wat kleine aanpassingen en voorbereidingen op de meeting. Vervolgens gaan wij in de loop van de dag op weg naar de opdrachtgever voor de meeting.
+Deze week hebben wij twee meetings ingepland met de opdrachtgever. De eerste vind plaats op de maandag en de tweede op de vrijdag. Dit heeft te maken met het Hemelvaart weekend van vorige week. De maandag begint dus met wat kleine aanpassingen en voorbereidingen op de meeting. Vervolgens gaan wij in de loop van de dag op weg naar de opdrachtgever voor de meeting. Tijdens de meeting bespreken we eerst kort onze [debriefing](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/wiki/Debriefing) die wij vorige week hebben gemaakt. Vervolgens bespreken we onze voortgang van de afgelopen week. Ik besluit dat ik vooral mijn concept aan ze ga voorleggen. Hier kreeg ik vervolgens feedback op en hulp bij hoe ik dingen het beste kan aanpakken. Hieronder is mijn feedback terug te vinden, samen met een aantal punten die ik uit de feedback van anderen heb getrokken.
+
+```
+- Turf.js voor geografische berekeningen
+- Hoe kan je de gebruiker verleiden om later of ergens anders op te laden
+    - Speelse manier in de pop-ups
+- Ze maken vooral de conclusies wanneer je in de aankomende 48 uur het beste kan laden (minste CO2 uitstoot per kWh)
+    - Krijgen nog een schaal van welke waardes ‘goed’ zijn en welke niet
+- Radius van 200-500 meter voor laadpalen ophalen
+    - Mensen gaan niet heel ver omrijden voor auto opladen
+```
+
+De tweede dag heb ik meer tijd om verder te werken aan mijn project. Aangezien er meerdere datasets zijn waar ik gebruik van wil maken, is het zaak om deze te combineren. Zo heeft één dataset een overzicht van alle energieleveranciers met een duurzaamheid score en een ander alle laadpalen. Ik wil ervoor zorgen dat de energieleveranciers worden gesorteerd op scores van goede duurzaamheid naar slechte duurzaamheid. Vervolgens wil ik de laadpalen die onderdeel zijn van deze leveranciers dan daaraan koppelen. Zo kan ik ervoor zorgen dat iedere laadpaal een bepaalde score bevat. Eerst besluit ik om de energieleveranciers te sorteren o.b.v. de score die zij krijgen (zie code hieronder). Ook filter ik de onnodige informatie over de energieleverancier eruit. Wanneer ik de laadpalen vervolgens hieraan wil koppelen, kom ik erachter dat de energieleverancier en de operator van de laadpaal niet over dezelfde naam beschikken. Het koppelen zal ik dus moeten uitstellen tot een later moment.
+
+```js
+const energySupplierEmission = await getData();
+const sortedEnergySuppliers = Object.entries(energySupplierEmission)
+    .sort(([, a], [, b]) => a._value - b._value)
+    .map(supplier => [supplier[0], supplier[1]._value]);
+
+async function getData() {
+    const query = `from(bucket: "providers")
+    |> range(start: -28h, stop: -27h)
+    |> filter(fn: (r) => r["_measurement"] == "past_providers")`;
+
+    try {
+        const rows = await queryApi.collectRows(query);
+        const data = groupBy(rows, "_field");
+        return data;
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
+}
+```
 
 ## Bronnen:
 
