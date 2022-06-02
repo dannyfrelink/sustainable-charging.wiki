@@ -291,6 +291,8 @@ Design dummy data          |  Design echte data
 :-------------------------:|:-------------------------:
 ![Design dummy data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/design.png) | ![Design echte data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/filled-in-data.png)
 
+### Socket Rooms
+
 Ik heb tot dit moment gebruik gemaakt van Sockets voor het versturen van mijn data tussen de Client en de Server. Echter werkt Sockets realtime en zorgt dit ervoor dat bij een refresh van de ander, de nieuwe data ook bij mij wordt toegevoegd. Aangezien het geen realtime applicatie wordt, moet ik er dus voor zorgen dat deze individueel te gebruiken is. Ik kies ervoor om eerst op zoek te gaan naar een eventuele andere manier voor het versturen van data tussen de Client en de Server. Hier kan ik echter geen resultaten bij vinden behalve met het versturen van een formulier. Toen bedacht ik me dat er rooms bestaan in sockets. Iets waar ik bij het vak Real Time Web totaal niet uit was gekomen. Dit maakt het echter wel makkelijker, aangezien ik dan rooms voor 1 persoon kan creëren en dus iedere gebruiker zijn of haar eigen room heeft. Ik besluit dit te proberen en tot mijn verbazing werkt dit. Ik weet niet of alles correct gecodeerd is, dus dat laat ik later nog even controleren.
 
 ```js
