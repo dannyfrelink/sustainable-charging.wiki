@@ -189,6 +189,102 @@ const distance = (lat1, lat2, lon1, lon2) => {
 }
 ```
 
+Het probleem bij bovenstaande functie is dat ik als resultaat een lijst met allemaal `Promises` terug krijg. Deze promises zijn allemaal `<pending>`, wat dus betekent dat ze nog niet uitgevoerd zijn. Ik ga dus op zoek naar een manier hoe ik ervoor kan zorgen dat deze eerst uitgevoerd worden, voordat ik verder ga naar het volgende. Zelf kon ik hier weinig over vinden, maar met wat hulp van Joost kwam ik bij `Promise.all`. Dit zorgt ervoor dat de Promises die je hieraan meegeeft eerst worden uitgevoerd. Met een `.then` kan je vervolgens met de uitgevoerde data weer verder werken. Ik kreeg dit eerst niet helemaal aan de praat en bleef ik over met een array van `Promise objecten`. Echter bleek dat ik mijn `Promise.all` niet op het juiste onderdeel had gezet, waardoor deze niet goed werd uitgevoerd. Zie hieronder hoe ik uiteindelijk mijn data uit de Promises heb gehaald en meegegeven aan een nieuwe variabele.
+
+```js
+let sortedStations;
+await Promise.all(distancedStations).then(async (stations) => {
+    sortedStations = await groupBy(stations, 'operatorName');
+});
+```
+
+Nu ik dit probleem na lang proberen eindelijk had opgelost, kon ik verder gaan met het volgende. Ik had al aangegeven dat ik er eerder achter was gekomen dat de operators van de laadpalen niet hetzelfde zijn als de energieleveranciers. Ook is hier geen database van waar wij toegang tot hebben gekregen. Ik besluit dus alle operators op te zoeken om te kijken waar zij bijhoren. Wanneer ik hier niks over kon vinden, besloot ik om hen toe te wijzen aan een random leverancier. Hierdoor kon ik in ieder geval voor nu ongestoord verder met mijn project. Ik schrijf hiervoor een functie waarmee ik check waaraan de operator gelijk is en zet vervolgens handmatig het resultaat naar een energieleverancier naar keuze. Hieronder is deze functie terug te vinden.
+
+```
+const renameOperatorStations = stations => {
+    return stations.map(station => {
+        let operatorName = station.operatorName;
+        if (operatorName == 'PitPoint') {
+            station.operatorName = 'TotalGasPower';
+        } else if (operatorName == 'EV-Box') {
+            station.operatorName = 'Engie';
+        } else if (operatorName == 'LastMileSolutions') {
+            station.operatorName = 'Engie';
+        } else if (operatorName == 'Allego') {
+            station.operatorName = 'Vattenfall';
+        } else if (operatorName == 'Community by Shell Recharge') {
+            station.operatorName = 'EnergieDirect';
+        } else if (operatorName == 'Alfen') {
+            station.operatorName = 'Vandebron';
+        } else if (operatorName == 'E-Flux') {
+            station.operatorName = 'BudgetEnergie';
+        }
+        return station;
+    });
+}
+```
+
+Aangezien alle laadpalen nu een `operatorName` hebben die gelijk is aan de naam van een energieleverancier, is het tijd om deze met elkaar te gaan koppelen. Hiervoor schrijf ik wederom een nieuwe functie (zie hieronder). In deze functie kijk ik welke energieleveranciers er allemaal over een laadpaal beschikken die op dit moment bij jou in de buurt beschikbaar is. Wanneer dit het geval is, maak ik voor deze energieleveranciers een nieuw object aan met hierin de naam van de leverancier, hun duurzaamheid score én alle laadpalen die bij hun horen. Aangezien er ook meerdere energieleveranciers zijn waar geen laadpalen bij horen, filter ik deze met een simpele regel code er gemakkelijk uit.
+
+```js
+const connectStationsToSupplier = (suppliers, stations) => {
+    return suppliers.map(supplier => {
+        if (stations[supplier[0]]) {
+            return {
+                [supplier[0]]: {
+                    'value': supplier[1],
+                    'stations': stations[supplier[0]]
+                }
+            }
+        }
+    }).filter(e => e)
+}
+```
+
+Met alle data die aan elkaar gecombineerd is, is het mogelijk om deze weer te gaan geven zoals ik dit wil. Ik besluit eerst het één en ander te gaan doen aan het design. Het is namelijk wel zo handig om eerst te weten wat je wilt tonen en hoe je dit wilt doen, voordat je je data gaat inladen. Ik besluit voor nu gebruik te maken van dummy data, zodat ik dit gemakkelijk kan vormgeven met CSS. Zo kan ik ook makkelijk zien hoe alles eruit ziet en of alles past zoals het moet doen. Vervolgens ging ik de data die ik had verzameld allemaal invullen in plaats van de dummy data. Op deze manier was ik vrij snel klaar met het invullen van mijn data in de code. Hieronder is eerst het invullen van de data met code te zien en vervolgens een foto van het design met de dummy en de echte data.
+
+```js
+stations.map(station => {
+    Object.keys(station).map(operator => {
+        station[operator].stations.map(stat => {
+            let latitude = stat.coordinates.latitude;
+            let longitude = stat.coordinates.longitude;
+
+            // Create each charging station
+            let chargingStation = document.createElement('a');
+            chargingStation.setAttribute('href', `http://www.google.com/maps/place/${latitude},${longitude}`);
+            chargingStation.setAttribute('target', '_blank');
+
+            // Create content of each charging station
+            let distanceText = document.createElement('h2');
+            distanceText.textContent = `${stat.distance} meters`;
+            let operatorText = document.createElement('p');
+            operatorText.textContent = stat.operatorName;
+            let sustainabilityScore = document.createElement('p');
+            sustainabilityScore.textContent = 'Sustainability score: ';
+            let sustainabilityValue = station[operator].value;
+            if (sustainabilityValue <= 150) {
+                sustainabilityScore.classList.add('good_sustainability')
+            } else if (sustainabilityValue > 150 && sustainabilityValue <= 250) {
+                sustainabilityScore.classList.add('decent_sustainability')
+            } else if (sustainabilityValue > 250 && sustainabilityValue <= 350) {
+                sustainabilityScore.classList.add('bad_sustainability')
+            } else if (sustainabilityValue > 350) {
+                sustainabilityScore.classList.add('terrible_sustainability')
+            }
+            let button = document.createElement('button');
+
+            // Append children
+            chargingStation.append(distanceText, operatorText, sustainabilityScore, button);
+            chargingStations.appendChild(chargingStation);
+        })
+
+    })
+});
+```
+
+![Design dummy data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/design.png) ![Design echte data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/filled-in-data.png)
+
 ## Bronnen:
 
 ### Locatievoorzieningen aanzetten:
