@@ -241,7 +241,9 @@ const connectStationsToSupplier = (suppliers, stations) => {
 }
 ```
 
-Met alle data die aan elkaar gecombineerd is, is het mogelijk om deze weer te gaan geven zoals ik dit wil. Ik besluit eerst het één en ander te gaan doen aan het design. Het is namelijk wel zo handig om eerst te weten wat je wilt tonen en hoe je dit wilt doen, voordat je je data gaat inladen. Ik besluit voor nu gebruik te maken van dummy data, zodat ik dit gemakkelijk kan vormgeven met CSS. Zo kan ik ook makkelijk zien hoe alles eruit ziet en of alles past zoals het moet doen. Vervolgens ging ik de data die ik had verzameld allemaal invullen in plaats van de dummy data. Op deze manier was ik vrij snel klaar met het invullen van mijn data in de code. Hieronder is eerst het invullen van de data met code te zien en vervolgens een foto van het design met de dummy en de echte data.
+Met alle data die aan elkaar gecombineerd is, is het mogelijk om deze weer te gaan geven zoals ik dit wil. Ik besluit eerst het één en ander te gaan doen aan het design. Het is namelijk wel zo handig om eerst te weten wat je wilt tonen en hoe je dit wilt doen, voordat je je data gaat inladen. Ik besluit voor nu gebruik te maken van dummy data, zodat ik dit gemakkelijk kan vormgeven met CSS. Zo kan ik ook makkelijk zien hoe alles eruit ziet en of alles past zoals het moet doen. Vervolgens ging ik de data die ik had verzameld allemaal invullen in plaats van de dummy data. Op deze manier was ik vrij snel klaar met het invullen van mijn data in de code.
+
+### invullen van de data in code
 
 ```js
 stations.map(station => {
@@ -282,6 +284,9 @@ stations.map(station => {
     })
 });
 ```
+
+### Design dummy en echte data
+
 Design dummy data          |  Design echte data
 :-------------------------:|:-------------------------:
 ![Design dummy data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/design.png) | ![Design echte data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/filled-in-data.png)
