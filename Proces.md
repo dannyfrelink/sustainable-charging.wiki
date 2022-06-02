@@ -282,8 +282,9 @@ stations.map(station => {
     })
 });
 ```
-
-![Design dummy data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/design.png) ![Design echte data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/filled-in-data.png)
+Design dummy data          |  Design echte data
+:-------------------------:|:-------------------------:
+![Design dummy data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/design.png) | ![Design echte data](https://github.com/dannyfrelink/hoe-fossielvrij-is-deze-laadpaal/blob/main/public/images/filled-in-data.png)
 
 ## Bronnen:
 
