@@ -62,7 +62,7 @@ Locatievoorzieningen aanzetten
 
 ```
 
-Voor mijn prototype wil ik een lijst gaan maken waarop alle laadpalen die bij jou in de buurt zijn, te zien zijn. Hiervoor moet ik data gaan ophalen, waarmee laadpalen worden opgehaald, gebaseerd op hun coördinaten. Hierdoor kan ik met de locatievoorzieningen die ik wil aanzetten, ervoor zorgen dat de laadpalen bij jou in de buurt worden opgezocht. Ik doe dit door de coördinaten licht af te laten wijken van de coördinaten van jouw positie. Hieronder is te zien hoe ik met locatievoorzieningen de latitude en de longitude van de gebruiker weet te krijgen. Daaronder is te zien hoe ik op basis van deze latitude en longitude de data ophaal die op dit moment relevant is.
+Voor mijn prototype wil ik een lijst gaan maken waarop alle laadpalen die bij jou in de buurt zijn, te zien zijn. Hiervoor moet ik data gaan ophalen, waarmee laadpalen worden opgehaald, gebaseerd op hun coördinaten. Hierdoor kan ik met de locatievoorzieningen die ik wil aanzetten, ervoor zorgen dat de laadpalen bij jou in de buurt worden opgezocht. Ik doe dit door de coördinaten licht af te laten wijken van de coördinaten van jouw positie. Hieronder is te zien hoe ik met locatievoorzieningen de latitude en de longitude van de gebruiker weet te krijgen. (Agarwal, 2020) Daaronder is te zien hoe ik op basis van deze latitude en longitude de data ophaal die op dit moment relevant is.
 
 ### Locatievoorzieningen:
 ```js
@@ -294,7 +294,7 @@ Design dummy data          |  Design echte data
 ## Bronnen:
 
 ### Locatievoorzieningen aanzetten:
-* https://www.codeunderscored.com/how-to-get-a-user-location-using-html-and-javascript/#:~:text=To%20get%20the%20user's%20current%20location%2C%20we%20need%20to%20use,get%20the%20location%20using%20Javascript.
+* Agarwal, R. (2020, 2 december). How to get a User Location using HTML and Javascript. Code Underscored. Geraadpleegd op 24 mei 2022, van https://www.codeunderscored.com/how-to-get-a-user-location-using-html-and-javascript/#:%7E:text=To%20get%20the%20user’s%20current%20location%2C%20we%20need%20to%20use,get%20the%20location%20using%20Javascript.
 
 ### Afstand naar laadpalen berekenen:
 * GeeksforGeeks. (2021, 9 april). Program for distance between two points on earth. Geraadpleegd op 31 mei 2022, van https://www.geeksforgeeks.org/program-distance-two-points-earth/#:%7E:text=For%20this%20divide%20the%20values,is%20the%20radius%20of%20Earth.
