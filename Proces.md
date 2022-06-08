@@ -324,6 +324,50 @@ io.on('connection', (socket) => {
 });
 ```
 
+Aangezien iedere gebruiker verschilt in wat zij over hebben voor het eventueel verder rijden naar een beter laadpaal, geef ik ze de optie om de radius handmatig aan te passen. Hiervoor haal ik alle data op die binnen de radius van 1500 meter valt. Vervolgens geef ik de gebruiker de optie om te kunnen kiezen voor een radius van 250, 500, 1000 of 1500 meter. Hierdoor kunnen de mensen die voorkeur geven aan een specifieke radius, deze doorgeven in de filters. Hieronder is de code voor deze filter terug te vinde.
+
+```js
+socket.on('fill-in-data', stations => {
+    fillInChargingStations(stations);
+    radiusFilter.addEventListener('change', () => {
+        fillInChargingStations(stations)
+    });
+});
+
+const fillInChargingStations = (stations) => {
+    return stations.map(station => {
+        return Object.keys(station).map(operator => {
+            return station[operator].stations.map(stat => {
+                if (stat.distance < radiusFilter.value) {
+                    let latitude = stat.coordinates.latitude;
+                    let longitude = stat.coordinates.longitude;
+
+                    // Create each charging station
+                    let chargingStation = document.createElement('a');
+                    chargingStation.setAttribute('href', `http://www.google.com/maps/place/${latitude},${longitude}`);
+                    chargingStation.setAttribute('target', '_blank');
+
+                    // Create content of each charging station
+                    let operatorText = document.createElement('h2');
+                    operatorText.textContent = stat.operatorName;
+                    let distanceText = document.createElement('p');
+                    distanceText.textContent = `${stat.distance} meters`;
+                    let sustainabilityScore = document.createElement('p');
+                    let sustainabilityValue = station[operator].value;
+                    sustainabilityScore.textContent = `Sustainability score: ${sustainabilityValue}%`
+                    let button = document.createElement('button');
+
+                    // Append children
+                    chargingStation.append(operatorText, distanceText, sustainabilityScore, button);
+                    chargingStations.appendChild(chargingStation);
+                    return chargingStations;
+                }
+            });
+        });
+    });
+}
+```
+
 ## Bronnen:
 
 ### Locatievoorzieningen aanzetten:
