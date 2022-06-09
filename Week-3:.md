@@ -74,6 +74,8 @@ Voor de design review heb ik mij ingeschreven bij Koop Reynders. Koop is ook mij
         - Bij klikken gelinkt worden naar laadpalen voor deze leverancier
 ```
 
+### Nieuwe layout
+
 Zoals ik al zei, ben ik op vele nieuwe inzichten gebracht na de review sessies van gisteren. Ik begin vandaag dan ook met een doel voor ogen dat ik de styling voor een groot deel wil omgooien. Ik begin met mijn filter button en de toekomstige functie dat ik de gebruiker inzicht wil geven in welk tijdstip het beste is. Hiervoor verwijder ik mijn buttons in de footer en voeg ik mijn buttons in mijn header toe. Hieronder is vervolgens te zien hoe ik de secties open klap en weer dicht klap als een ander wordt geopend of opnieuw op de button wordt geklikt.
 
 ```js
