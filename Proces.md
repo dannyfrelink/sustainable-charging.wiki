@@ -384,7 +384,79 @@ Zoals iedere week is er op de vrijdag weer de mogelijkheid om met de opdrachtgev
 
 ## Week 3:
 
+Bij de feedbacksessie van vorige week kwamen we tot de conclusie dat de sortering een beetje gek was. De laadpalen waren gesorteerd per leverancier, maar de afstanden stonden vervolgens random door elkaar. Ik besloot dus om nadat de laadpalen per leverancier gesorteerd waren, ik ze vervolgens op afstand van laag naar hoog wil sorteren. Hieronder is te zien hoe ik dit gedaan heb.
 
+```js
+let sortedStationsOperator;
+await Promise.all(distancedStations).then(async (stations) => {
+    sortedStationsOperator = await groupBy(stations, 'operatorName');
+});
+let sortedStations = {}
+await Object.keys(sortedStationsOperator).map(operator => {
+    sortedStationsOperator[operator].sort((a, b) => {
+        return a.distance - b.distance
+    });
+    return sortedStations[operator] = sortedStationsOperator[operator]
+});
+```
+
+De rest van de dag heb ik mij grotendeels gericht op de styling van het project. Ik was niet helemaal tevreden over de duurzaamheid score die ik had gegeven aan de laadpalen. Bij het overleg met de opdrachtgever kwam naar voren dat ik wellicht de scores kon baseren op het vergelijken van de leveranciers met elkaar. Dit heeft te maken met dat als een gebruiker zijn auto moet opladen, hij of zij moet weten waar dit op dit moment het beste kan. Dan heeft het geen zin om te zeggen dat je nu totaal niet moet opladen. Ik besluit om met percentages te gaan werken voor nu. Met deze percentage heeft de beste leverancier op dit moment, in een radius van 1500 meter, een score van 100%. Alle andere leveranciers krijgen vervolgens een score die vergeleken wordt met deze best scorende leverancier.
+
+```js
+const fillInChargingStations = (stations) => {
+    const baseValue = Object.values(stations[0])[0].value;
+
+    return stations.map(station => {
+        return Object.keys(station).map(operator => {
+            return station[operator].stations.map(stat => {
+                if (stat.distance < radiusFilter.value) {
+                    let sustainabilityValue = station[operator].value;
+                    sustainabilityScore.textContent = `Sustainability score: ${Math.round(baseValue / sustainabilityValue * 100)}%`
+
+                    // Append children
+                    chargingStation.append(operatorText, distanceText, sustainabilityScore, button);
+                    chargingStations.appendChild(chargingStation);
+                    return chargingStations;
+                }
+            });
+        });
+    });
+}
+```
+
+Ik begin ook wat te experimenteren met de layout van mijn project. Ik heb meerdere filters in mijn project en wil ook nog het één en ander aan extra informatie tonen. Om het makkelijk te maken, besluit ik een footer toe te voegen die fungeert als navigatiebalk. Hierin zet ik meerdere iconen die allemaal naar een ander onderdeel linken. Ook maak ik voor het openen van de filters een pop-up die in het scherm tevoorschijn komt. Hierin zet ik alle informatie en opties om aan te passen. Met het kruisje kan je deze pop-up vervolgens sluiten.
+
+Nieuw design               |  Pop-up filters
+:-------------------------:|:-------------------------:
+![Nieuw design](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/new-design.png) | ![Pop-up filters](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/pop-up-filters.png)
+
+De volgende dag was het tijd voor de code en design reviews met de docenten op school. Ik begin de dag met de code review met Robert Spier. Ik leg in het kort uit waar ik mee bezig ben en laat het één en ander van mijn project zien. Over het algemeen is hij prima tevreden met het project. Hij wijst mij voornamelijk op een aantal dingen waar ik rekening mee moet houden. Wat als sommige dingen niet ondersteund worden? Heb je daar wel over nagedacht? Hieronder is alle feedback van de code review op een rijtje gezet.
+
+```
+- Wat als dingen niet ondersteund worden
+    - Aparte link voor geolocation
+    - Worden sockets ondersteund
+        - Wat als sockets failen
+- Misschien met kaart een pin laten droppen als geolocation wordt ondersteund
+    - Daar dan de latitude en longitude uithalen
+- Sorteren bij Filters?
+    - Beter preference noemen
+```
+
+Voor de design review heb ik mij ingeschreven bij Koop Reynders. Koop is ook mijn coach, maar ik kon de dag ervoor niet bij de coach gesprekken zijn. Vandaar dat ik mijn review vandaag bij hem besluit te doen. Ik heb als vraag of hij wellicht een beter idee heeft voor het aangeven van de duurzaamheid score. Hij kan ook niet perse een geniale oplossing verzinnen, maar wijst mij erop dat het goed is om gewoon meerdere versies te maken. Hierdoor kan je kijken wat het meest bevalt bij zowel mij als de opdrachtgever. Verder wijst hij mij ook nog op een aantal dingen waar ik zelf nog niet bij stil had gestaan. Dit geeft mij weer nieuwe inzichten om voor de aankomende tijd mee door te gaan.
+
+```
+- Waar ben ik
+    - Nu nergens aangegeven
+- Hoeveel resultaten zijn er op dit moment
+- Koop heeft haat aan pop-up
+    - Ook zero state zonder pop-up
+    - Gewoon inline tekst toevoegen
+- Nu mega lange lijst van dezelfde leveranciers
+    - Misschien per leverancier groeperen
+        - Aantal resultaten benoemen in de groepering
+        - Bij klikken gelinkt worden naar laadpalen voor deze leverancier
+```
 
 ## Bronnen:
 
