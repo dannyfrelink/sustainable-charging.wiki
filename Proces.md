@@ -458,6 +458,102 @@ Voor de design review heb ik mij ingeschreven bij Koop Reynders. Koop is ook mij
         - Bij klikken gelinkt worden naar laadpalen voor deze leverancier
 ```
 
+Zoals ik al zei, ben ik op vele nieuwe inzichten gebracht na de review sessies van gisteren. Ik begin vandaag dan ook met een doel voor ogen dat ik de styling voor een groot deel wil omgooien. Ik begin met mijn filter button en de toekomstige functie dat ik de gebruiker inzicht wil geven in welk tijdstip het beste is. Hiervoor verwijder ik mijn buttons in de footer en voeg ik mijn buttons in mijn header toe. Hieronder is vervolgens te zien hoe ik de secties open klap en weer dicht klap als een ander wordt geopend of opnieuw op de button wordt geklikt.
+
+```js
+const openTimes = document.querySelector('#open_times');
+const openFilters = document.querySelector('#open_filters');
+const filters = document.querySelector('#filters');
+const times = document.querySelector('#times');
+
+openFilters.addEventListener('click', () => {
+    openFilters.classList.toggle('active');
+    filters.classList.toggle('hidden');
+
+    if (openFilters.classList[0] === 'active') {
+        openTimes.classList.remove('active');
+        times.classList.add('hidden');
+    }
+});
+
+openTimes.addEventListener('click', () => {
+    openTimes.classList.toggle('active');
+    times.classList.toggle('hidden');
+
+    if (openTimes.classList[0] === 'active') {
+        openFilters.classList.remove('active');
+        filters.classList.add('hidden');
+    }
+});
+```
+
+Vervolgens ga ik verder met het omzetten van mijn artikelen. Voorlopig zijn het allemaal `anchor` tags die rechtstreeks linken naar de laadpaal op Google Maps. Echter bracht Koop mij op het idee om de artikelen open te klappen. Hierdoor kan je een beetje basis informatie op het beginscherm tonen en vervolgens extra informatie over de laadpaal tonen wanneer het open geklapt is. Aangezien ik nog steeds wil linken naar Google maps, voeg ik de optie om te navigeren naar de laadpaal ook toe aan het open geklapte menu. Ook ben ik niet helemaal tevreden met welke content ik waar heb geplaatst. Ik besluit dus om de layout van mijn artikelen te herstructureren. Hierdoor maak ik mijn layout iets netter en overzichtelijker voor de gebruiker.
+
+```js
+const fillInChargingStations = (stations) => {
+    return stations.map(station => {
+        return Object.keys(station).map(operator => {
+            return station[operator].stations.map(stat => {
+                if (stat.distance < radiusFilter.value) {
+                    let latitude = stat.coordinates.latitude;
+                    let longitude = stat.coordinates.longitude;
+
+                    // Create all elements
+                    let chargingStation = document.createElement('article');
+                    let chargingStationID = document.createElement('h2');
+                    let distance = document.createElement('p');
+                    let button = document.createElement('button');
+                    let extraInfoContainer = document.createElement('div');
+                    let operatorName = document.createElement('p');
+                    let providerName = document.createElement('p');
+                    let sustainabilityScore = document.createElement('p');
+                    let availability = document.createElement('p');
+                    let maxPower = document.createElement('p');
+                    let startRoute = document.createElement('a');
+
+                    // Create content of each charging station
+                    chargingStationID.textContent = `Station #${stat.uniqueKey.split('_')[0]}`;
+                    distance.textContent = `${stat.distance} meters`;
+                    button.textContent = 'i';
+
+                    // Extra information (displays on click article)
+                    extraInfoContainer.setAttribute('id', 'extra_info_container');
+                    extraInfoContainer.classList.add('hidden');
+                    operatorName.textContent = `Operator: ${stat.operatorName}`;
+                    providerName.textContent = `Provider: ${stat.provider}`;
+                    let sustainabilityValue = station[operator].value;
+                    sustainabilityScore.textContent = `Sustainability score: ${Math.round(baseValue / sustainabilityValue * 100)}%`
+                    availability.textContent = `Current status: ${stat.status}`
+                    maxPower.textContent = `Maximum charging power: ${stat.maxPower}kW`
+                    startRoute.setAttribute('href', `http://www.google.com/maps/place/${latitude},${longitude}`);
+                    startRoute.setAttribute('target', '_blank');
+                    startRoute.textContent = 'Start route';
+
+                    // Open and close extra info of article
+                    chargingStation.addEventListener('click', (e) => {
+                        if (e.target.tagName.toLowerCase() !== 'a') {
+                            extraInfoContainer.classList.toggle('hidden');
+                        }
+                    });
+
+                    // Append children
+                    extraInfoContainer.append(operatorName, providerName, sustainabilityScore, availability, maxPower, startRoute);
+                    chargingStation.append(chargingStationID, distance, button, extraInfoContainer);
+                    chargingStations.appendChild(chargingStation);
+                    return chargingStations;
+                }
+            });
+        });
+    });
+}
+```
+
+Nadat ik alle content had geschreven kon ik verder gaan met het vormgeven van mijn content. Ook hiervoor heb ik al het één en ander in gedachte en ik besluit dus om gelijk aan de slag te gaan. Stapsgewijs werk ik aan de vormgeving van de filters, artikelen, buttons, drop-downs, etc. Ook voeg ik nog wat extra feedback voor de gebruiker toe. Denk hierbij aan het totaal aantal resultaten van de filteropdracht. Hieronder is de nieuwe styling van mijn project in twee foto's te zien.
+
+Nieuw drop-down design     |  Open filters
+:-------------------------:|:-------------------------:
+![Nieuw drop-down design](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/drop-down-design.png) | ![Open filters](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/open-filters.png)
+
 ## Bronnen:
 
 ### Locatievoorzieningen aanzetten:
