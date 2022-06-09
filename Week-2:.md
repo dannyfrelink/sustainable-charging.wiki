@@ -240,6 +240,8 @@ const fillInChargingStations = (stations) => {
 }
 ```
 
+### Feedbacksessie
+
 Zoals iedere week is er op de vrijdag weer de mogelijkheid om met de opdrachtgever om de tafel te gaan en te kijken naar de voortgang. Ik vertel in het kort wat ik allemaal in de afgelopen week heb gedaan en wat mijn plannen zijn voor de aankomende week. Zij geven aan dat ze blij verrast zijn met de grote voortgang die mijn medestudenten en ik hebben gemaakt. Ik geef ook een aantal dingen aan waar ik een beetje tegenaan ben gelopen in de afgelopen week en zij geven mij hier tips voor. Ook geven zij aan dat ze hopen dat we allemaal nog een beetje van elkaars werk kunnen onderscheiden, zodat er zoveel mogelijk verschillende dingen worden getoond. Hieronder zijn de aantekeningen te zien die ik heb gemaakt tijdens de feedbacksessie.
 
 ```
