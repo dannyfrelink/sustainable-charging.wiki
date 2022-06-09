@@ -1,4 +1,4 @@
-Bij de feedbacksessie van vorige week kwamen we tot de conclusie dat de sortering een beetje gek was. De laadpalen waren gesorteerd per leverancier, maar de afstanden stonden vervolgens random door elkaar. Ik besloot dus om nadat de laadpalen per leverancier gesorteerd waren, ik ze vervolgens op afstand van laag naar hoog wil sorteren. Hieronder is te zien hoe ik dit gedaan heb.
+Bij de [feedbacksessie van vorige week](https://github.com/dannyfrelink/sustainable-charging/wiki/Week-2:#feedbacksessie) kwamen we tot de conclusie dat de sortering een beetje gek was. De laadpalen waren gesorteerd per leverancier, maar de afstanden stonden vervolgens random door elkaar. Ik besloot dus om nadat de laadpalen per leverancier gesorteerd waren, ik ze vervolgens op afstand van laag naar hoog wil sorteren. Hieronder is te zien hoe ik dit gedaan heb.
 
 ```js
 let sortedStationsOperator;
