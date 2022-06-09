@@ -1,0 +1,123 @@
+Tijdens de eerste dag van het project, draait het allemaal om kennismaken met zowel de opdracht voor het project als de opdrachtgever. Voor de kennismaking met de opdrachtgever krijgen wij de optie om op het kantoor van het bedrijf een meeting bij te wonen. Hier krijgen wij extra informatie over de user stories die ons zijn gegeven, maar ook over de data waar wij toegang tot krijgen. Ik moet zeggen dat de data nog allemaal vrij ingewikkeld eruit ziet en met enkel de uitleg begrijp ik er nog weinig van. Aangezien ik ook nog niet weet wat ik erover moet vragen, besluit ik om er de volgende dagen eerst zelf mee aan de slag te gaan. Voor het einde van de dag maak ik ook nog een [debriefing](https://github.com/dannyfrelink/sustainable-charging/wiki/Debriefing) van de opdracht.
+
+Dag twee besluit ik te besteden aan het doorspitten van de data die wij van de opdrachtgever hebben gekregen. Ik begin met het bekijken van alle data die er is. Dit zijn namelijk vier verschillende databronnen. Zij hebben met Codesandbox een voorbeeld gemaakt van hoe wij toegang kunnen krijgen tot deze data. Ik neem deze code over in mijn code-editor om te kijken of het mij ook lukt om deze data tot mijn beschikking te krijgen. Dit lukt mij redelijk (zie code hieronder).
+
+```js
+const InfluxDatabase = require('@influxdata/influxdb-client');
+const InfluxDB = InfluxDatabase.InfluxDB;
+const client = new InfluxDB({ url: INFLUXDB_URL, token: INFLUXDB_KEY });
+const queryApi = client.getQueryApi(INFLUXDB_ORG);
+
+const groupBy = (items, prop) => {
+    return items.reduce((out, item) => {
+        const value = item[prop];
+        out[value] = out[value] || [];
+        out[value].push(item);
+        return out;
+    }, {});
+};
+
+async function getData() {
+    const query = `from(bucket: "providers")
+    |> range(start: -28h, stop: -24h)
+    |> filter(fn: (r) => r["_measurement"] == "past_providers")`;
+
+    try {
+        const rows = await queryApi.collectRows(query);
+        const data = Object.entries(groupBy(rows, "_field"));
+        return data;
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
+}
+getData()
+```
+
+Nu ik weet dat het mij redelijk lukt om toegang te hebben tot de data, besluit ik eens om te gaan kijken naar welke data ik dan allemaal zou willen gebruiken. Dit doe ik door allereerst een keuze te maken tussen de User Stories die ons zijn gegeven. Het lijkt mij leuk om de gebruiker te helpen bij het zoeken van de beste laadpaal. Hiervoor ga ik dus op zoek naar een laadpaal waar de gebruiker het meest duurzaam kan opladen. Ik zou de gebruiker graag ook de mogelijkheid willen geven om te kunnen zien op welk tijdstip zij het beste kunnen opladen. Ik besluit om alles wat in mij opkomt op papier te zetten, zodat ik dit altijd als optie kan gebruiken. Hieronder zijn de resultaten hiervan te vinden.
+
+```
+Landkaart met laadpalen
+- Manier van aangeven welke het gunstigst zijn
+    - Wellicht met kleuren
+- Misschien iets met locatievoorzieningen
+
+Locatievoorzieningen aanzetten
+- Alleen de palen die niet bezet zijn tonen
+- Op basis van coördinaten de laadpalen in de buurt zoeken
+    - Zelf een radius laten instellen
+    - Optie om te sorteren op duurzaamheid of afstand
+        - Duurzaamheid bepalen op energieleverancier
+        - Standaard op duurzaamheid zetten
+    - Met een klik geleid worden naar Google Maps
+        - Coördinaten van de laadpaal dan invullen
+    - Ook een optie geven om te kijken wat de gunstigste tijden zijn om je auto op te laden
+        - Wellicht een melding in het scherm geven als het op dit moment ongunstig is
+        - Vanaf een uur vooruit t/m 24 uur verder kijken wat de beste tijdstippen zijn
+    - Timer toevoegen die om de zoveel minuten automatisch de pagina refresht en de nieuwe dichtstbijzijnde laadpalen laat zien.
+        - Pop up of de gebruiker daadwerkelijk wilt refreshen of niet
+        - Ook mogelijkheid geven om handmatig te refreshen
+
+```
+
+Voor mijn prototype wil ik een lijst gaan maken waarop alle laadpalen die bij jou in de buurt zijn, te zien zijn. Hiervoor moet ik data gaan ophalen, waarmee laadpalen worden opgehaald, gebaseerd op hun coördinaten. Hierdoor kan ik met de locatievoorzieningen die ik wil aanzetten, ervoor zorgen dat de laadpalen bij jou in de buurt worden opgezocht. Ik doe dit door de coördinaten licht af te laten wijken van de coördinaten van jouw positie. Hieronder is te zien hoe ik met locatievoorzieningen de latitude en de longitude van de gebruiker weet te krijgen. (Agarwal, 2020) Daaronder is te zien hoe ik op basis van deze latitude en longitude de data ophaal die op dit moment relevant is.
+
+### Locatievoorzieningen:
+```js
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+    } else {
+        div.innerHTML = 'The Browser Does not Support Geolocation';
+    }
+}
+
+function showPosition(position) {
+    const latitude = position.coords.latitude;
+    const longitude = position.coords.longitude;
+    socket.emit('location', { latitude, longitude })
+    div.innerHTML = 'Latitude: ' + latitude + '<br>Longitude: ' + longitude;
+}
+
+function showError(error) {
+    if (error.PERMISSION_DENIED) {
+        div.innerHTML = 'The User have denied the request for Geolocation.';
+    }
+}
+getLocation();
+```
+
+### Data ophalen
+```js
+async function getClosestChargingStation(coordinations) {
+    const latitude = coordinations.latitude;
+    const longitude = coordinations.longitude;
+
+    const url = `https://ui-map.shellrecharge.com/api/map/v2/markers/${longitude - 0.03}/${longitude + 0.03}/${latitude - 0.03}/${latitude + 0.03}/15`;
+    let dataSet = null;
+
+    await fetch(url)
+        .then(res => res.json())
+        .then(data => dataSet = data)
+        .catch(err => console.log(err))
+
+    const availableStations = dataSet.filter(data => {
+        return data.status == 'Available'
+    });
+
+    io.emit('fill-in-data', availableStations)
+}
+```
+
+Ook maak ik alvast een klein beginnetje aan het weergeven van de opgehaalde data. Ik doe dit door met sockets de data vanaf de server te versturen naar de client. Vervolgens maak ik voor nu in de client simpel telkens een list item aan die ik dan vervolgens aan een `ul` weer toevoeg. Voor nu gebruik ik even te naam van de operator voor het testen en dit werkt. Ook voeg ik alvast wat styling toe. Aangezien wij het concept maken voor Green Caravan, dacht ik eraan om hen als style guide te gebruiken. Voor nu maak ik dus gebruik van hun kleuren en font.
+
+### Data op browser tonen
+```js
+socket.on('fill-in-data', data => {
+    data.forEach(d => {
+        let chargingStation = document.createElement('li');
+        chargingStation.innerHTML = d.operatorName;
+        chargingStationsUl.appendChild(chargingStation);
+    })
+})
+```
