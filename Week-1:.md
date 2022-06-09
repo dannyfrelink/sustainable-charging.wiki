@@ -121,3 +121,7 @@ socket.on('fill-in-data', data => {
     })
 })
 ```
+
+## Bronnen:
+
+* Agarwal, R. (2020, 2 december). How to get a User Location using HTML and Javascript. Code Underscored. Geraadpleegd op 24 mei 2022, van https://www.codeunderscored.com/how-to-get-a-user-location-using-html-and-javascript/#:%7E:text=To%20get%20the%20user’s%20current%20location%2C%20we%20need%20to%20use,get%20the%20location%20using%20Javascript.
