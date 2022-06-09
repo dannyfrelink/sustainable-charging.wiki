@@ -44,6 +44,8 @@ Nieuw design               |  Pop-up filters
 :-------------------------:|:-------------------------:
 ![Nieuw design](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/new-design.png) | ![Pop-up filters](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/pop-up-filters.png)
 
+### Review sessies
+
 De volgende dag was het tijd voor de code en design reviews met de docenten op school. Ik begin de dag met de code review met Robert Spier. Ik leg in het kort uit waar ik mee bezig ben en laat het één en ander van mijn project zien. Over het algemeen is hij prima tevreden met het project. Hij wijst mij voornamelijk op een aantal dingen waar ik rekening mee moet houden. Wat als sommige dingen niet ondersteund worden? Heb je daar wel over nagedacht? Hieronder is alle feedback van de code review op een rijtje gezet.
 
 ```
