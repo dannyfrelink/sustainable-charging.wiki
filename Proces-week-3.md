@@ -171,3 +171,22 @@ Nadat ik alle content had geschreven kon ik verder gaan met het vormgeven van mi
 Nieuw drop-down design     |  Open filters
 :-------------------------:|:-------------------------:
 ![Nieuw drop-down design](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/drop-down-design.png) | ![Open filters](https://github.com/dannyfrelink/sustainable-charging/blob/main/public/images/open-filters.png)
+
+### Feedbacksessie:
+
+Net zoals alle andere weken eindig ik de week met een feedbacksessie met de opdrachtgever. De afgelopen week heb ik vooral kunnen werken aan het design van mijn project, dus dit is ook hetgeen wat ik aan hen presenteer. Ik vertel over de aanpassingen ik heb gedaan en waarom ik deze heb doorgevoerd. Zij reageren redelijk positief over mijn aanpassingen, maar uiteraard zijn er wel nog wat op- en aanmerkingen. Dit brengt mij op meerdere ideeën waar ik volgende week weer verder mee aan de slag kan. Hieronder zijn mijn aantekeningen van de feedbacksessie te vinden.
+
+```
+- Misschien met kleuren onderscheiden
+    - ‘Station #’ zegt niet zoveel
+    - Hoe kan je een overzicht presenteren met content die ook een betekenis heeft
+- Coordinaten misschien omzetten naar straatnaam?
+    - https://positionstack.com/
+- Availability wellicht weergeven met kleuren
+- De app heet sustainable charge
+    - Dus dan zou het wel logisch zijn om iets over de duurzaamheid per laadpaal te zeggen
+- Wellicht als startpositie een plaats tonen
+    - Keuze om huidige locatie te gebruiken
+- Misschien nog iets met een verhaal doen bij hoe vuil de laadpaal is
+    - Wellicht doen bij de tijdstippen
+```
