@@ -14,6 +14,8 @@ Deze week begin ik met een coachsessie met Koop. Hierin vertel ik ook aan hem ov
     - Titeltje bij het openen van filters
 ```
 
+Vervolgens kan ik gaan beginnen aan het verwerken van alle feedback die ik heb verkregen. Met zowel die van vorige week als die van deze week heb ik nog genoeg te doen. Ik begin met een onderdeel van de feedback van vorige week, namelijk het omzetten van coördinaten naar een adres.
+
 ## Bronnen:
 
 * Coördinaten naar adres:
