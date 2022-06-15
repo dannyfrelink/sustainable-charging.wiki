@@ -169,6 +169,25 @@ Nu ik de beste tijden heb verzameld, kan ik verder gaan met het weergeven van de
 <% }) %>
 ```
 
+### Reviewsessies
+
+Vervolgens is het weer tijd voor de eerste review van deze week. Het begint deze week met een code review en ik heb mij hiervoor ingeschreven bij Justus Sturkenboom. Aan het begin van de code review vraagt hij aan mij waar ik graag hulp bij zou willen ontvangen. Ik kon helaas deze dag mijn laptop niet meenemen, dus kom weinig laten zien, behalve hetgeen wat op mijn GitHub stond. Ook de live versie van mijn project had helaas toevallig op hetzelfde moment een storing. Ik besloot dus feedback te vragen op mijn gebruik van `Sockets.io`, aangezien dit het vak is wat Justus in het vorige blok in les gaf. Hieronder zijn de tips te vinden die hij mij hierover en over nog wat andere dingen gaf.
+
+```
+- Sockets heeft een eigen fallback in het systeem
+    - Is dus niet nodig om zelf een fallback hiervoor te maken
+- Sockets rooms is goed om te gebruiken voor mijn website
+    - Je hoeft geen random getal te geven aan iedere room
+        - Socket doet dit al automatisch
+        - Room joinen met socket.id (unieke value)
+    - Vergeet bij disconnect niet ook de rooms te verwijderen
+        - Misschien met een cooldown timer voor als de gebruiker nog terugkeert
+            - Kan de gebruiker terug naar dezelfde room
+- Vind je selects een fijne optie?
+    - Wellicht een slider voor radius filter
+        - Misschien een bolletje die je groter en kleiner kan slepen
+```
+
 ## Bronnen:
 
 * Coördinaten naar adres:
