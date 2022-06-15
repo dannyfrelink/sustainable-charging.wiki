@@ -14,7 +14,7 @@ Deze week begin ik met een coachsessie met Koop. Hierin vertel ik ook aan hem ov
     - Titeltje bij het openen van filters
 ```
 
-Vervolgens kan ik gaan beginnen aan het verwerken van alle feedback die ik heb verkregen. Met zowel die van vorige week als die van deze week heb ik nog genoeg te doen. Ik begin met een onderdeel van de feedback van vorige week, namelijk het omzetten van coördinaten naar een adres. Aangezien dit niet iets is wat ik zelf kan doen, ga ik op zoek naar een tool die dit voor mij kan doen. Ik vind verschillende converters op het internet, maar dit geeft mij niet de optie om het in mijn project te implementeren. Ik ga dus op zoek naar iets van een API die dit kan doen. Ik krijg van één van mijn medestudenten de tip om de Geocoding API van Mapbox te gebruiken. Na wat onderzoek begin ik deze API in mijn project toe te passen om vervolgens de adressen van iedere laadpaal aan de data toe te voegen. Met onderstaande functie heb ik dit gedaan.
+Vervolgens kan ik gaan beginnen aan het verwerken van alle feedback die ik heb verkregen. Met zowel die van vorige week als die van deze week heb ik nog genoeg te doen. Ik begin met een onderdeel van de feedback van vorige week, namelijk het omzetten van coördinaten naar een adres. Aangezien dit niet iets is wat ik zelf kan doen, ga ik op zoek naar een tool die dit voor mij kan doen. Ik vind verschillende converters op het internet, maar dit geeft mij niet de optie om het in mijn project te implementeren. Ik ga dus op zoek naar iets van een API die dit kan doen. Ik krijg van één van mijn medestudenten de tip om de Geocoding API van Mapbox te gebruiken. (Mapbox, z.d.) Na wat onderzoek begin ik deze API in mijn project toe te passen om vervolgens de adressen van iedere laadpaal aan de data toe te voegen. Met onderstaande functie heb ik dit gedaan.
 
 ```js
 const getAddressFromCoords = async (stations) => {
@@ -115,6 +115,58 @@ const fillInChargingStationsBySupplier = stations => {
         });
     });
 }
+```
+
+Ik ga verder met het toevoegen van de data voor het bekijken van de beste tijden voor het opladen van je auto. Hiervoor heb ik eerder al de data opgehaald, maar moet ik nu de data gaan opschonen en berekeningen maken waarmee ik kan bepalen wat de beste tijden zijn. Dit doe ik door eerst alle data voor goede elektriciteit en slechte elektriciteit op te splitsen. Vervolgens tel ik de resultaten van iedere categorie bij elkaar op, zodat ik per categorie weet wat het totaal aantal stroom is. Hierdoor kan ik het aandeel van goede elektriciteit berekenen door de goede elektriciteit te delen door de totale hoeveelheid elektriciteit. Deze waardes geef ik daarna aan een variabele mee met hierbij het tijdstip waar het bij hoort.
+
+```js
+let data = [];
+    Object.keys(timesData).map(time => {
+        let badMaterial = {};
+        let goodMaterial = {};
+        timesData[time].map(results => {
+            if (results._field == 'gas' || results._field == 'coal') {
+                badMaterial[results._value] = results;
+            } else {
+                goodMaterial[results._value] = results;
+            }
+        });
+        let badMaterialTotal = Object.keys(badMaterial).map(Number).reduce((partialSum, a) => partialSum + a, 0);
+        let goodMaterialTotal = Object.keys(goodMaterial).map(Number).reduce((partialSum, a) => partialSum + a, 0);
+        let badMaterialResults = [];
+        Object.values(badMaterial).map(results => {
+            badMaterialResults.push(results);
+        });
+        let goodMaterialResults = [];
+        Object.values(goodMaterial).map(results => {
+            goodMaterialResults.push(results);
+        });
+
+        let badMaterialObject = { [badMaterialTotal]: badMaterialResults[0]._time };
+        let goodMaterialObject = { [goodMaterialTotal]: goodMaterialResults[0]._time };
+
+        let badValue = Number(Object.keys(badMaterialObject)[0]);
+        let goodValue = Number(Object.keys(goodMaterialObject)[0]);
+        let totalValue = badValue + goodValue;
+        let calculate = `${Math.round(goodValue / totalValue * 100)}%`;
+
+        data.push({ [calculate]: Object.values(badMaterialObject)[0] })
+    });
+```
+
+Nu ik alle waardes in een variabele heb verzameld, kan ik verder met het bekijken welke tijdstippen het beste scoren. Dit doe ik door te gaan filteren door de array die ik heb gemaakt. In deze filter kijk ik naar iedere score in de array. Als deze score hoger is dan 50% goede elektriciteit, dan behoud ik de waarde. Als dit niet het geval is, verwijder ik deze uit de array. Via de volgende regel code doe ik dat:
+`const bestTimes = data.filter(d => Number(Object.keys(d)[0].split('%')[0]) > 50);`
+
+Nu ik de beste tijden heb verzameld, kan ik verder gaan met het weergeven van deze data in mijn browser. Aangezien ik gebruik maak van EJS, geef ik de variabele, waar de beste tijden in staan, mee in de `res.render`. Hierdoor kan ik in mijn EJS bestand door Javascript te schrijven de data in HTML vorm invullen. Voor nu doe ik dit gewoon even door per tijdstip een `article` aan te maken. In deze article voeg ik een paragraaf toe met hierin het tijdstip en de waarde van de score.
+
+```ejs
+<% bestTimes.forEach(function(time) { %>
+    <article>
+        <p>
+            <%= Object.keys(time)[0] %>: <%= Object.values(time)[0] %>
+        </p>
+    </article>
+<% }) %>
 ```
 
 ## Bronnen:
