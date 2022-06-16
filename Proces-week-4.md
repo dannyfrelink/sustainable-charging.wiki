@@ -192,3 +192,6 @@ Vervolgens is het weer tijd voor de eerste review van deze week. Het begint deze
 
 * Coördinaten naar adres:
 Geocoding | API. (z.d.). Mapbox. Geraadpleegd op 13 juni 2022, van https://docs.mapbox.com/api/search/geocoding/
+
+* Slider voor radius:
+https://nikitahl.com/style-range-input-css
