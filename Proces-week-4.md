@@ -188,6 +188,79 @@ Vervolgens is het weer tijd voor de eerste review van deze week. Het begint deze
         - Misschien een bolletje die je groter en kleiner kan slepen
 ```
 
+Deze week was er ook weer een design reviewsessie. Ik heb mijzelf hiervoor ingepland bij Vasilis. Mijn eerste reviewsessie had ik ook bij Vasilis, maar dit is alweer even geleden. Ik begin dus met hem bijpraten over alle dingen die ondertussen veranderd zijn. Ik had het in de code review al gehad over een eventuele slider voor de radius filter. Ik leg dit idee voor aan Vasilis en ook hij is het eens dat de slider een goeie optie zou zijn. Ook zegt hij dat hij het sorteren zou doen met radio buttons in plaats van selects. Hij wijst mij ook nog op een aantal andere zaken waar ik aan zou kunnen werken. Zo verschijnt een deel van de data buiten het beeld, waar ik tot nu toe helemaal geen rekening mee had gehouden. Ook komt hij met een idee om de gebruiker voorkeuren door te laten geven van welke app zij willen gebruiken voor navigeren.
+
+```js
+- Radio buttons voor sorteren
+- Slider voor radius
+- Scroll-to waar je op dit moment op klikt
+    - Als je de onderste klikt
+    - Target margin?
+- Voorkeuren doorgeven van welke app je wilt gebruiken voor navigeren
+    - Op basis daarvan navigeren naar die app
+- Lazy loading toevoegen
+```
+
+Ik merkte dat de data van de beste tijdstippen mij nog niet echt aanspraken. Voor nu staat er alleen een tijdstip met vervolgens hierachter een percentage. Ik besluit mij voor nu te gaan richten op dat tijdstip. Aangezien ik de gebruiker niet zelf wil laten rekenen hoe lang ze dan moeten wachten. Besluit ik om de tijdstippen om te gaan rekenen naar hoe lang het duurt tot die tijd. Dit doe ik door de datum van nu en de datum van ieder tijdstip te pakken en deze met een berekening om te zetten naar uren verschil. Hieronder is de berekening hiervan te zien.
+
+```js
+const today = new Date();
+const convertedTimes = rows.map(row => {
+    row['_time'] = Math.round(Math.abs(today - new Date(row['_time'])) / 36e5) - 1;
+    if (row['_time'] === 0) {
+        row['_time'] = 'Now'
+    }
+    return row;
+});
+```
+
+Ik richt mij vervolgens in het omzetten van mijn select voor de radius naar een slider. Hiervoor gebruik ik de `input[type="range"]` en stijl ik die vervolgens in de kleuren die ik voor mijn applicatie gebruik. Ik creëer ook een `input[type="number"]` waarin ik de waarde van de slider in terug laat komen. Ik pas de styling van de slider telkens bij iedere verandering aan door Javascript toe te voegen. Hierin verander ik de `background-size` die ik eerder in CSS had meegegeven naar een nieuwe waarde. Ook wil ik de grootte van het bolletje aanpassen, zodat dit ook een effect geeft aan de waarde van de radius. Dit doe ik door een custom property te gebruiken die ik vervolgens in Javascript kan aanpassen naar nieuwe waardes, gebaseerd op de locatie in de slider. Dit moet met custom properties, omdat ik een `::after` gebruik en deze niet kan aanspreken in Javascript.
+
+```js
+rangeInput.addEventListener('input', (e) => {
+    let target = e.target;
+    numberInput.value = target.value;
+
+    const min = target.min;
+    const max = target.max;
+    const val = target.value;
+
+    target.style.backgroundSize = (val - min) * 100 / (max - min) + '% 100%';
+
+    let setSliderSize = Number(target.style.backgroundSize.split('%')[0]) / 50;
+    if (setSliderSize === 0) {
+        setSliderSize = 1;
+    } else if (setSliderSize === 0.4) {
+        setSliderSize = 1.2;
+    } else if (setSliderSize === 0.8) {
+        setSliderSize = 1.4;
+    } else if (setSliderSize === 1.2) {
+        setSliderSize = 1.6;
+    } else if (setSliderSize === 1.6) {
+        setSliderSize = 1.8;
+    } else if (setSliderSize === 2) {
+        setSliderSize = 2;
+    }
+    rangeInput.style.setProperty('--slider-size', `${setSliderSize}rem`)
+});
+```
+
+Het omzetten van de andere select naar radio buttons is een stuk minder ingewikkeld. Hiervoor maak ik simpelweg twee `input[type="radio"]` aan en koppel deze vervolgens aan een `label`. Ik stijl vervolgens de label naar wens en kan zelfs de styling van de labels aanpassen door CSS te gebruiken. Wanneer een radio button is aangevinkt, wil ik de eerstvolgende label een andere styling geven. Wat betreft de Javascript is het heel simpel. Ik haal de buttons tegelijk op en stop ze in een variabele. Ik loop door deze variabele en voeg aan beide inputs een `EventListener` toe. Op basis van het id van de geklikte button bepaal ik vervolgens welke code moet worden uitgevoerd.
+
+```js
+sortInputs.forEach(input => {
+    input.addEventListener('click', (e) => {
+        chargingStations.textContent = '';
+        const checkedInput = e.target.id
+        if (checkedInput == 'sustainability') {
+            fillInChargingStationsBySupplier(sortedSupplierStations);
+        } else if (checkedInput == 'distance') {
+            fillInChargingStationsByDistance(sortedDistanceStations, sortedSupplierStations);
+        }
+    });
+});
+```
+
 ## Bronnen:
 
 * Coördinaten naar adres:
