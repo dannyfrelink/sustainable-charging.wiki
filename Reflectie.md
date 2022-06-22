@@ -4,15 +4,15 @@ Voor het schrijven van mijn reflectie kies ik ervoor om te beginnen met het refl
 
 ### Web App From Scratch
 
-
+Modulair werken
 
 ### CSS to the Rescue
 
-
+Custom Properties + kleine animaties
 
 ### Progressive Web Apps
 
-
+Build scripts, Performance
 
 ### Browser Technologies
 
@@ -20,7 +20,8 @@ Zoveel mogelijk checken als dingen niet ondersteund zijn. Misschien nog een comp
 
 ### Real Time Web
 
-
+Sockets
 
 ### Human Centered Design
 
+Zowel iconen als kleuren gebruiken. Web app, dus tab heeft niet zoveel zin dan. Gewerkt voor een motorisch gestoorde (niet helemaal de doelgroep)
